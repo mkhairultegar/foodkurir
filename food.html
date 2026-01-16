@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Makanan - AYAMKT APP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header header-orange">
+        <a href="home.html" class="back-btn">← Kembali</a>
+        <h1>Pesan Makanan</h1>
+    </div>
+    
+    <div class="container">
+        <form id="foodForm" class="order-form">
+            <div class="form-group">
+                <label>Nama Makanan *</label>
+                <input type="text" id="foodName" placeholder="Contoh: Nasi Goreng" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Lokasi Beli (Toko/Warung) *</label>
+                <input type="text" id="location" placeholder="Contoh: Warung Pak Budi" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Harga Makanan (Rp) *</label>
+                <input type="number" id="foodPrice" placeholder="15000" min="0" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Catatan (Opsional)</label>
+                <textarea id="notes" rows="3" placeholder="Contoh: Pedes level 2, tanpa cabe"></textarea>
+            </div>
+            
+            <div class="price-summary">
+                <h3>Rincian Biaya</h3>
+                <div class="price-row">
+                    <span>Harga Makanan</span>
+                    <span id="displayFoodPrice">Rp 0</span>
+                </div>
+                <div class="price-row">
+                    <span>Ongkir</span>
+                    <span id="displayDeliveryFee">Rp 5.000</span>
+                </div>
+                <div class="price-row">
+                    <span>Jasa Titip</span>
+                    <span id="displayServiceFee">Rp 2.000</span>
+                </div>
+                <div class="price-row total">
+                    <span>Total</span>
+                    <span id="totalPrice">Rp 7.000</span>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">
+                Lanjut ke Pembayaran
+            </button>
+        </form>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/order.js"></script>
+    <script>
+        // Check authentication
+        checkAuth();
+        
+        const foodPriceInput = document.getElementById('foodPrice');
+        const displayFoodPrice = document.getElementById('displayFoodPrice');
+        const totalPriceDisplay = document.getElementById('totalPrice');
+        
+        const DELIVERY_FEE = 5000;
+        const SERVICE_FEE = 2000;
+        
+        // Update price display on input
+        foodPriceInput.addEventListener('input', function() {
+            const price = parseInt(this.value) || 0;
+            displayFoodPrice.textContent = formatCurrency(price);
+            const total = price + DELIVERY_FEE + SERVICE_FEE;
+            totalPriceDisplay.textContent = formatCurrency(total);
+        });
+        
+        // Handle form submission
+        document.getElementById('foodForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const foodPrice = parseInt(foodPriceInput.value) || 0;
+            
+            if (foodPrice <= 0) {
+                alert('Harga makanan harus lebih dari 0!');
+                return;
+            }
+            
+            const foodName = document.getElementById('foodName').value.trim();
+            const location = document.getElementById('location').value.trim();
+            
+            if (!foodName || !location) {
+                alert('Mohon lengkapi semua field yang wajib diisi!');
+                return;
+            }
+            
+            const total = foodPrice + DELIVERY_FEE + SERVICE_FEE;
+            
+            const orderData = {
+                type: 'food',
+                foodName: foodName,
+                location: location,
+                notes: document.getElementById('notes').value.trim(),
+                foodPrice: foodPrice,
+                deliveryFee: DELIVERY_FEE,
+                serviceFee: SERVICE_FEE,
+                total: total
+            };
+            
+            console.log('Creating food order:', orderData);
+            
+            // Create order
+            const order = createOrder(orderData);
+            
+            if (order) {
+                alert('Pesanan berhasil dibuat!\nTotal: ' + formatCurrency(total));
+                window.location.href = 'payment.html';
+            } else {
+                alert('Gagal membuat pesanan. Silakan coba lagi.');
+            }
+        });
+    </script>
+</body>
+</html>

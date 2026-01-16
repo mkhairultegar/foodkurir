@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - AYAMKT APP</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f97316">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>AYAMKT</h1>
+            <button id="logoutBtn" class="btn-logout">Keluar</button>
+        </div>
+        <p class="user-info">Halo, <span id="userPhone"></span></p>
+    </div>
+    
+    <div class="container">
+        <div class="menu-grid">
+            <a href="food.html" class="menu-card">
+                <div class="menu-icon">🍔</div>
+                <h3>Pesan Makanan</h3>
+            </a>
+            
+            <a href="kurir.html" class="menu-card">
+                <div class="menu-icon">📦</div>
+                <h3>Kirim Barang</h3>
+            </a>
+            
+            <a href="history.html" class="menu-card">
+                <div class="menu-icon">🕐</div>
+                <h3>Riwayat</h3>
+            </a>
+            
+            <a href="chat.html" class="menu-card">
+                <div class="menu-icon">💬</div>
+                <h3>Chat Admin</h3>
+            </a>
+            
+            <a href="profile.html" class="menu-card">
+                <div class="menu-icon">👤</div>
+                <h3>Profil</h3>
+            </a>
+            
+            <a href="admin.html" id="adminMenu" class="menu-card" style="display: none;">
+                <div class="menu-icon">⚙️</div>
+                <h3>Admin Panel</h3>
+            </a>
+        </div>
+    </div>
+    
+    <script src="js/utils.js"></script>
+     <script src="js/auth.js"></script>
+    <script>
+        // Check authentication
+        const user = checkAuth();
+        
+        // Display user phone
+        document.getElementById('userPhone').textContent = user.phone;
+        
+        // Show admin menu if user is admin
+        if (user.role === 'admin') {
+            document.getElementById('adminMenu').style.display = 'block';
+        }
+        
+        // Logout button handler
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Yakin ingin keluar?')) {
+                logout();
+            }
+        });
+    </script>
+</body>
+</html>

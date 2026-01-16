@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - AYAMKT APP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header header-green">
+        <h1>Pembayaran</h1>
+    </div>
+    
+    <div class="container">
+        <div class="payment-info">
+            <h3>Total Pembayaran</h3>
+            <div class="total-amount" id="totalAmount">Rp 0</div>
+        </div>
+        
+        <div class="card">
+            <h3>Transfer ke:</h3>
+            <div class="bank-info">
+                <p><strong>Bank:</strong> BCA</p>
+                <p><strong>No Rekening:</strong> 1234567890</p>
+                <p><strong>Atas Nama:</strong> AYAMKT</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Upload Bukti Transfer</h3>
+            <form id="paymentForm">
+                <div class="form-group">
+                    <input type="text" id="proofUrl" placeholder="URL bukti transfer (simulasi)" required>
+                </div>
+                
+                <button type="submit" class="btn btn-green btn-block">
+                    📤 Upload Bukti
+                </button>
+            </form>
+        </div>
+        
+        <div class="info-box">
+            <p>💡 Setelah upload, pesanan akan menunggu konfirmasi admin</p>
+        </div>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/payment.js"></script>
+    <script>
+        checkAuth();
+        
+        const currentOrder = getCurrentOrder();
+        if (!currentOrder) {
+            window.location.href = 'home.html';
+        }
+        
+        document.getElementById('totalAmount').textContent = formatCurrency(currentOrder.total);
+        
+        document.getElementById('paymentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const proofUrl = document.getElementById('proofUrl').value;
+            uploadPaymentProof(currentOrder.id, proofUrl);
+            
+            alert('Bukti pembayaran berhasil diupload!\nMenunggu konfirmasi admin.');
+            window.location.href = 'history.html';
+        });
+    </script>
+</body>
+</html>

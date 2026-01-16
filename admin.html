@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - AYAMKT APP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header header-purple">
+        <a href="home.html" class="back-btn">← Kembali</a>
+        <h1>Admin Panel</h1>
+    </div>
+    
+    <div class="container">
+        <h2>Pesanan Menunggu Konfirmasi</h2>
+        <div id="adminOrderList"></div>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        checkAuth();
+        const user = getUser();
+        
+        if (user.role !== 'admin') {
+            alert('Akses ditolak!');
+            window.location.href = 'home.html';
+        }
+        
+        loadAdminOrders();
+    </script>
+</body>
+</html>

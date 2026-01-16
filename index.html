@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYAMKT APP - Login</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f97316">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <div class="logo-icon">🛒</div>
+                <h1>AYAMKT APP</h1>
+                <p>Pesan Makanan & Kurir Online</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label>Nomor HP</label>
+                    <input type="tel" id="phoneInput" placeholder="08xxxxxxxxxx" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    Masuk
+                </button>
+                
+                <p class="hint">Demo: 08123456789 untuk admin</p>
+            </form>
+        </div>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>

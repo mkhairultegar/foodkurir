@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat - AYAMKT APP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header">
+        <a href="home.html" class="back-btn">← Kembali</a>
+        <h1>Riwayat Pesanan</h1>
+    </div>
+    
+    <div class="container">
+        <div id="orderList"></div>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script>
+        checkAuth();
+        
+        const user = getUser();
+        const orders = getAllOrders().filter(o => o.userId === user.phone);
+        const orderList = document.getElementById('orderList');
+        
+        const statusMap = {
+            pending: { label: 'Menunggu Pembayaran', class: 'status-pending' },
+            waiting_confirmation: { label: 'Menunggu Konfirmasi', class: 'status-waiting' },
+            confirmed: { label: 'Dikonfirmasi', class: 'status-confirmed' },
+            delivering: { label: 'Dalam Pengiriman', class: 'status-delivering' },
+            completed: { label: 'Selesai', class: 'status-completed' }
+        };
+        
+        if (orders.length === 0) {
+            orderList.innerHTML = '<p class="empty-state">Belum ada pesanan</p>';
+        } else {
+            orders.reverse().forEach(order => {
+                const status = statusMap[order.status];
+                const orderCard = document.createElement('div');
+                orderCard.className = 'order-card';
+                
+                orderCard.innerHTML = `
+                    <div class="order-header">
+                        <div>
+                            <h4>${order.type === 'food' ? order.foodName : 'Pengiriman Barang'}</h4>
+                            <p class="order-date">${formatDate(order.createdAt)}</p>
+                        </div>
+                        <span class="status-badge ${status.class}">${status.label}</span>
+                    </div>
+                    <div class="order-price">${formatCurrency(order.total)}</div>
+                `;
+                
+                orderList.appendChild(orderCard);
+            });
+        }
+    </script>
+</body>
+</html>
